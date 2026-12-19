@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You — Always</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff6f4;
+      --surface: rgba(255, 255, 255, 0.82);
+      --text: #2e1d22;
+      --muted: #70535b;
+      --rose: #b94460;
+      --rose-deep: #8f2d45;
+      --rose-soft: #f9dde4;
+      --gold: #c89652;
+      --shadow: 0 20px 50px rgba(110, 38, 56, 0.13);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, #ffe1e8 0%, transparent 38%),
+        radial-gradient(circle at 88% 20%, #ffeed9 0%, transparent 42%),
+        radial-gradient(circle at 20% 55%, #fde4eb 0%, transparent 44%),
+        radial-gradient(circle at 85% 85%, #ffe9f0 0%, transparent 46%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Ambient floating orbs */
+    .orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(42px);
+      opacity: 0.45;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 220px;
+      height: 220px;
+      background: #f8b7c6;
+      top: 6%;
+      left: -60px;
+    }
+
+    .orb.two {
+      width: 260px;
+      height: 260px;
+      background: #f9d8b5;
+      top: 38%;
+      right: -80px;
+      animation-duration: 20s;
+    }
+
+    .orb.three {
+      width: 240px;
+      height: 240px;
+      background: #f4c2d1;
+      bottom: 8%;
+      left: -40px;
+      animation-duration: 18s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -36px) scale(1.12); }
+    }
+
+    /* Floating petals */
+    #petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 13px;
+      height: 13px;
+      background: linear-gradient(135deg, #f19cb1, #ffe0e8);
+      border-radius: 75% 0 75% 0;
+      opacity: 0.6;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-24px) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+      12% { opacity: 0.65; }
+      88% { opacity: 0.45; }
+      100% {
+        transform: translateY(108vh) rotate(420deg) translateX(48px);
+        opacity: 0;
+      }
+    }
+
+    /* Top progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--gold), #e88ca5);
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 16px 90px;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 36px 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid #f2cfd8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(185, 68, 96, 0.1);
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 50px;
+      line-height: 1.04;
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #2a161c;
+    }
+
+    h1 em {
+      font-style: italic;
+      background: linear-gradient(120deg, #b94460, #d4895c, #b94460);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 220% center; }
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 340px;
+      margin-bottom: 28px;
+    }
+
+    /* Heart pulse divider */
+    .heart-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 8px 0 26px;
+      width: 100%;
+    }
+
+    .heart-divider::before,
+    .heart-divider::after {
+      content: "";
+      height: 1px;
+      width: 54px;
+      background: linear-gradient(90deg, transparent, #dfb0bc, transparent);
+    }
+
+    .heart-pulse {
+      color: var(--rose);
+      font-size: 16px;
+      animation: beat 1.6s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.22); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.16); }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      background: linear-gradient(135deg, #c14a67, #8f2d45);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 15px 28px;
+      border-radius: 999px;
+      box-shadow: 0 14px 30px rgba(143, 45, 69, 0.3);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: var(--radius);
+      padding: 30px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(34px) scale(0.98);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 32px;
+      line-height: 1.13;
+      margin-bottom: 14px;
+      color: #2a161c;
+    }
+
+    p {
+      font-size: 14.5px;
+      color: #3d282e;
+      margin-bottom: 13px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quotes */
+    .quote {
+      border-left: 3px solid var(--rose);
+      padding: 14px 16px;
+      margin: 18px 0;
+      background: linear-gradient(120deg, rgba(249, 221, 228, 0.5), rgba(255, 245, 240, 0.5));
+      border-radius: 0 16px 16px 0;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 21px;
+      font-style: italic;
+      line-height: 1.42;
+      color: #4c1e2a;
+    }
+
+    /* Counter */
+    .counter-box {
+      background: linear-gradient(145deg, #fff, #fff3f6);
+      border: 1px solid #f2cfd8;
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .counter-num {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--rose);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .counter-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 12px;
+      border-left: 2px dashed #e5b2c0;
+      padding-left: 18px;
+    }
+
+    .tl-item {
+      position: relative;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 0 4px var(--rose-soft);
+    }
+
+    .tl-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .tl-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 600;
+      margin: 2px 0 4px;
+    }
+
+    /* Tap-to-reveal love notes */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .note-card {
+      position: relative;
+      background: linear-gradient(145deg, #fff, #fff4f7);
+      border: 1px solid #f2cfd8;
+      border-radius: 18px;
+      padding: 16px 12px;
+      min-height: 116px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .note-card:active {
+      transform: scale(0.96);
+    }
+
+    .note-card.open {
+      background: linear-gradient(145deg, #b94460, #963149);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 12px 24px rgba(150, 49, 73, 0.25);
+    }
+
+    .note-front {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose);
+    }
+
+    .note-front span {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .note-back {
+      display: none;
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: #fff;
+    }
+
+    .note-card.open .note-front { display: none; }
+    .note-card.open .note-back { display: block; }
+
+    /* Promises list */
+    .promise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .promise-item {
+      background: #fff;
+      border: 1px solid #f3d7de;
+      border-radius: 16px;
+      padding: 13px 15px;
+      font-size: 13.8px;
+      color: #3d282e;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .promise-item span {
+      color: var(--rose);
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    /* Proposal */
+    .proposal {
+      text-align: center;
+      background: linear-gradient(160deg, #fff2f5, #fffdf9);
+      border: 1.5px solid #ebb9c6;
+    }
+
+    .proposal h2 {
+      font-size: 36px;
+      color: var(--rose);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft {
+      border: 1px solid #e3b4c0;
+      background: #fff;
+      color: var(--rose);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 14px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.95);
+    }
+
+    .answer-msg {
+      margin-top: 20px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 23px;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--rose);
+      min-height: 32px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="orbs">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+  </div>
+  <div id="petals"></div>
+
+  <main class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">Made just for you</div>
+      <h1>It was you,<br /><em>from the very start.</em></h1>
+      <div class="heart-divider"><span class="heart-pulse">❤</span></div>
+      <p class="hero-sub">
+        A quiet, warm little world built for you—holding the memories I never let go of, the love I learned to express more gently, and the question I never properly asked.
+      </p>
+      <a href="#begin" class="btn-primary">Open my heart ↓</a>
+    </section>
+
+    <!-- Counter -->
+    <section class="card" id="begin">
+      <div class="eyebrow">December 24, 2018</div>
+      <h2>Still counting every day</h2>
+      <p>
+        From the night we exchanged numbers to right now, my heart has never stopped quietly keeping a place just for you.
+      </p>
+      <div class="counter-box">
+        <div class="counter-num" id="daysCount">0</div>
+        <div class="counter-label">Days since our numbers met</div>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="card">
+      <div class="eyebrow">Chapter 01 • Where It Started</div>
+      <h2>The seat in front of me</h2>
+      <p>
+        I still remember Class 5th like it was yesterday—you sitting right in front of me, completely unaware that you were about to become the thought that stays awake long after the world falls asleep.
+      </p>
+      <div class="quote">
+        “Out of a thousand faces, my eyes have always searched for only one—and it has never stopped being you.”
+      </div>
+      <p>
+        Even the most ordinary school days felt bright just because I could sit nearby, catch a quiet smile, and admire you. Meeting you was the luckiest turn my life ever took.
+      </p>
+    </section>
+
+    <!-- Chapter 2: Memories -->
+    <section class="card">
+      <div class="eyebrow">Chapter 02 • Moments I Kept</div>
+      <h2>Memories I still hold close</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Class 5th</div>
+          <div class="tl-title">Your bangle</div>
+          <p>I still kept the bangle from that year—a tiny piece of a time when my heart first learned how much one person could mean.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Class 8th</div>
+          <div class="tl-title">The boat ride on the Ganga</div>
+          <p>You sitting right in front of me on the water. That soft, peaceful moment is still one of the prettiest pictures in my memory.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">December 24, 2018</div>
+          <div class="tl-title">The night we started talking</div>
+          <p>From shy glances across the room to late-night chats—and finally admitting, a few days later, that we liked each other.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">A Rainy Day</div>
+          <div class="tl-title">Library, first hug &amp; your pen</div>
+          <p>Listening to you read to me in the library, our first hug, resting my head on your shoulder, and the pen you gave me that I still keep safe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: 12 Tap-to-reveal notes -->
+    <section class="card">
+      <div class="eyebrow">Chapter 03 • 12 Little Love Notes</div>
+      <h2>Tap each box to open</h2>
+      <p>
+        Sometimes words aren’t enough to describe how deeply someone lives inside your heart—so I tucked twelve small truths in here just for you.
+      </p>
+      <div class="notes-grid">
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🤲</span>Your hands</div>
+          <div class="note-back">So small and gentle—holding them still feels like the calmest place in the world.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🌙</span>Quiet nights</div>
+          <div class="note-back">You are the melody that softly plays in my mind when everything else goes silent.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🍲</span>My dream</div>
+          <div class="note-back">To cook your favorite dishes with my own hands and watch you smile after the first bite.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>✨</span>My eyes</div>
+          <div class="note-back">If you could see yourself through my eyes for one second, you’d know how rare you are.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🌸</span>In the chaos</div>
+          <div class="note-back">Even on heavy, messy days, just thinking of you makes everything feel a little lighter.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>💫</span>Every lifetime</div>
+          <div class="note-back">If I were handed a thousand choices under the stars, I’d still reach for your hand first.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>👣</span>Little details</div>
+          <div class="note-back">Your long hair, your eyes, your smile, your cute feet—I still notice and adore all of it.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🎵</span>Love songs</div>
+          <div class="note-back">Every song I used to skip suddenly started making sense the moment I thought of you.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🕊️</span>Safe space</div>
+          <div class="note-back">You don’t have to pretend to be strong around me. Your tired, quiet days are welcome here too.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🎨</span>My sky</div>
+          <div class="note-back">You’re like my favorite color—the one I never run out of when I’m painting my days.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🤍</span>My choice</div>
+          <div class="note-back">Loving you was never about perfection. It’s always been about choosing you, gently and honestly.</div>
+        </div>
+        <div class="note-card" onclick="toggleNote(this)">
+          <div class="note-front"><span>🌿</span>Always near</div>
+          <div class="note-back">Even when we’re miles apart, I quietly root for your peace, your health, and your happiness.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: My Promises -->
+    <section class="card">
+      <div class="eyebrow">Chapter 04 • Everyday Warmth</div>
+      <h2>What I want to give you</h2>
+      <p>
+        I don’t just want to say sweet things on a screen—I want my actions to make you feel safe, valued, and genuinely loved.
+      </p>
+      <div class="promise-list">
+        <div class="promise-item"><span>♥</span><div>To listen patiently when you’re quiet, upset, or just need to vent—without judging or rushing you.</div></div>
+        <div class="promise-item"><span>♥</span><div>To cook warm meals for you and take care of the little everyday things so life feels lighter.</div></div>
+        <div class="promise-item"><span>♥</span><div>To respect your space, your freedom, and your pace—never turning my love into pressure.</div></div>
+        <div class="promise-item"><span>♥</span><div>To keep choosing kindness over ego, even when we disagree.</div></div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Deep love & possessiveness -->
+    <section class="card">
+      <div class="eyebrow">Chapter 05 • Honest &amp; Gentle</div>
+      <h2>How deeply I value you</h2>
+      <p>
+        To me, you aren’t just someone I love—you are the most sacred, deeply respected part of my life. My devotion to you feels like something worth honoring every single day: in how carefully I listen, how gently I hold your heart, and how faithfully I stand beside you.
+      </p>
+      <div class="quote">
+        “Real love isn’t about perfection—it’s about loving someone’s quiet storms and tired days just as much as their brightest smile.”
+      </div>
+      <p>
+        I know sometimes my heart gets possessive, and I never want that to feel like a cage. I don’t want to control your life or limit your freedom—it’s only because you are the one person in this world I never want to share carelessly. My possessiveness isn’t about owning you; it’s about how precious you are to me.
+      </p>
+    </section>
+
+    <!-- Chapter 6: Growing up -->
+    <section class="card">
+      <div class="eyebrow">Chapter 06 • A Fresh Start</div>
+      <h2>We aren’t those kids anymore</h2>
+      <p>
+        Back then, we were just kids still figuring out how to love, how to listen, and how to express what we felt. Now we’re older, in college, and wiser. What happened in the past doesn’t have to decide our future.
+      </p>
+      <div class="quote">
+        “When everything else fades, whatever quietly stays is love.”
+      </div>
+      <p>
+        I’m not asking you to rush or carry any guilt. I’m only asking for a chance to show you the gentler, steadier version of me—slowly, safely, and at your pace.
+      </p>
+    </section>
+
+    <!-- Proposal -->
+    <section class="card proposal" id="proposal">
+      <div class="eyebrow">One Last Question</div>
+      <h2>Will you start fresh with me?</h2>
+      <p>
+        I realized I never properly proposed to you. So here it is—without pressure, without rushing, straight from my heart:
+      </p>
+      <p>
+        <strong>Will you take my hand, leave the past behind us, and let me love you the way you always deserved?</strong>
+      </p>
+      <div class="btn-row">
+        <button class="btn-primary" id="yesBtn">Yes, let’s begin ❤️</button>
+        <button class="btn-soft" id="slowBtn">Take it slow ✨</button>
+      </div>
+      <div class="answer-msg" id="answerMsg"></div>
+    </section>
+
+    <footer>
+      Written with patience, warmth &amp; devotion — always for you
+    </footer>
+  </main>
+
+  <script>
+    // Days counter since Dec 24, 2018
+    const startDate = new Date("2018-12-24T00:00:00");
+    const today = new Date();
+    const diffDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+    const daysEl = document.getElementById("daysCount");
+    let current = Math.max(0, diffDays - 120);
+    const step = () => {
+      current += 4;
+      if (current >= diffDays) {
+        daysEl.textContent = diffDays.toLocaleString();
+      } else {
+        daysEl.textContent = current.toLocaleString();
+        requestAnimationFrame(step);
+      }
+    };
+    requestAnimationFrame(step);
+
+    // Floating petals
+    const petalsWrap = document.getElementById("petals");
+    for (let i = 0; i < 22; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = 7 + Math.random() * 9 + "s";
+      p.style.animationDelay = Math.random() * 9 + "s";
+      p.style.transform = `scale(${0.55 + Math.random() * 0.9})`;
+      petalsWrap.appendChild(p);
+    }
+
+    // Scroll reveal
+    const cards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    cards.forEach((c) => observer.observe(c));
+
+    // Top reading progress bar
+    const progressBar = document.getElementById("progressBar");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + "%";
+    });
+
+    // Toggle love note cards
+    function toggleNote(el) {
+      el.classList.toggle("open");
+      if (el.classList.contains("open")) {
+        const rect = el.getBoundingClientRect();
+        spawnHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 7);
+      }
+    }
+
+    // Spawn hearts anywhere
+    function spawnHearts(x, y, count = 12) {
+      const colors = ["#b94460", "#e07a94", "#c89652", "#f09cb1"];
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.textContent = i % 3 === 0 ? "✨" : "❤";
+        h.style.position = "fixed";
+        h.style.left = x + "px";
+        h.style.top = y + "px";
+        h.style.fontSize = 13 + Math.random() * 14 + "px";
+        h.style.color = colors[i % colors.length];
+        h.style.pointerEvents = "none";
+        h.style.zIndex = 200;
+        h.style.transition = "transform 1.5s cubic-bezier(0.22,1,0.36,1), opacity 1.5s ease-out";
+        document.body.appendChild(h);
+        requestAnimationFrame(() => {
+          const dx = (Math.random() - 0.5) * 160;
+          const dy = -(90 + Math.random() * 170);
+          h.style.transform = `translate(${dx}px, ${dy}px) scale(${0.8 + Math.random() * 0.6})`;
+          h.style.opacity = "0";
+        });
+        setTimeout(() => h.remove(), 1550);
+      }
+    }
+
+    // Proposal buttons
+    const answerMsg = document.getElementById("answerMsg");
+    document.getElementById("yesBtn").addEventListener("click", (e) => {
+      answerMsg.textContent = "Thank you for choosing me. I’ll be gentle with your heart—always.";
+      const r = e.target.getBoundingClientRect();
+      spawnHearts(r.left + r.width / 2, r.top, 26);
+    });
+
+    document.getElementById("slowBtn").addEventListener("click", (e) => {
+      answerMsg.textContent = "No rush at all. I’m right here, quietly cheering for you every step of the way.";
+      const r = e.target.getBoundingClientRect();
+      spawnHearts(r.left + r.width / 2, r.top, 18);
+    });
+  </script>
+</body>
+</html>
